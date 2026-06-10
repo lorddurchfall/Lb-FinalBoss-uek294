@@ -1,0 +1,38 @@
+<header class="header">
+
+  <div class="logo">
+    LB-FinalBoss
+  </div>
+
+  <nav class="nav">
+
+    <div class="login-box">
+
+      <button class="nav-btn" (click)="toggleLogin()">
+        Anmelden
+      </button>
+
+      @if(loginOpen()) {
+        <div class="dropdown">
+          <a routerLink="/auth/login">Login</a>
+          <a routerLink="/auth/register">Registrieren</a>
+        </div>
+      }
+
+    </div>
+
+    <a routerLink="/users" class="nav-btn">
+      Benutzer
+    </a>
+
+    <a routerLink="/categories" class="nav-btn">
+      Kategorien
+    </a>
+
+    <a routerLink="/products" class="nav-btn">
+      Produkte
+    </a>
+
+  </nav>
+
+</header>

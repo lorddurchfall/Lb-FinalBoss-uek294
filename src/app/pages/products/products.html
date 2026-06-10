@@ -1,0 +1,32 @@
+<div class="products-grid">
+
+  @for (product of products(); track product.id) {
+
+    <div class="product-card">
+
+      <div class="image-container">
+        <img [src]="product.image"
+             [alt]="product.name">
+      </div>
+
+      <div class="product-info">
+
+        <div class="category">Produkt</div>
+
+        <h3>{{ product.name }}</h3>
+
+        <div class="price">
+          {{ product.price }} CHF
+        </div>
+
+        <div class="sku">
+          SKU: {{ product.sku }}
+        </div>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>

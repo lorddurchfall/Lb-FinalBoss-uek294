@@ -1,0 +1,74 @@
+.header {
+  background: #1f2937;
+  color: white;
+  height: 70px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 30px;
+
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.nav {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.nav-btn {
+  background: #374151;
+  color: white;
+
+  text-decoration: none;
+  border: none;
+
+  padding: 10px 16px;
+  border-radius: 8px;
+
+  cursor: pointer;
+}
+
+.nav-btn:hover {
+  background: #4f46e5;
+}
+
+.login-box {
+  position: relative;
+}
+
+.dropdown {
+  position: absolute;
+
+  top: 45px;
+  right: 0;
+
+  width: 180px;
+
+  background: white;
+  border-radius: 10px;
+
+  overflow: hidden;
+
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.dropdown a {
+  display: block;
+
+  color: black;
+  text-decoration: none;
+
+  padding: 12px;
+}
+
+.dropdown a:hover {
+  background: #e5e7eb;
+}
