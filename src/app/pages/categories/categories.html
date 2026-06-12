@@ -1,1 +1,15 @@
-<p>categories works!</p>
+<div class="category-grid">
+
+  @for (category of categories(); track category.id) {
+
+    <div class="product-card" [routerLink]="['/categories', category.id]">
+
+      <div class="category">Kategorie</div>
+
+      <h3>{{ category.name }}</h3>
+
+    </div>
+
+  }
+
+</div>

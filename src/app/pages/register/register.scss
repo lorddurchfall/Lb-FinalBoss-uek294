@@ -1,38 +1,146 @@
-.register-box {
-  max-width: 350px;
-  margin: 50px auto;
+.register-page {
+  display: flex;
+  justify-content: center;
   padding: 20px;
+}
 
-  border: 1px solid #ddd;
-  border-radius: 10px;
+.register-card {
+  width: 100%;
+  max-width: 900px;
+  background: ghostwhite;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
 
+.register-info {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  margin-bottom: 25px;
 }
 
-.register-box h2 {
-  text-align: center;
-  margin-bottom: 10px;
+.category {
+  color: dodgerblue;
+  font-size: 14px;
 }
 
-.register-box input {
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+.register-info h1 {
+  margin: 10px 0 0;
+  color: darkslategrey;
+  font-size: 32px;
 }
 
-.register-box button {
-  padding: 10px;
+.register-info p {
+  margin: 8px 0 0;
+  color: lightslategrey;
+}
+
+.error-box {
+  margin-bottom: 15px;
+  padding: 14px;
+  background: mistyrose;
+  border-radius: 10px;
+  color: red;
+  font-weight: 600;
+}
+
+.register-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group.full {
+  grid-column: span 2;
+}
+
+.form-group label {
+  margin-bottom: 6px;
+  color: darkslategrey;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-group input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  background: whitesmoke;
+  border: 1px solid gainsboro;
+  border-radius: 10px;
+  color: darkslategrey;
+  font-size: 15px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.form-group input:focus {
+  border-color: dodgerblue;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(30, 144, 255, 0.15);
+}
+
+.form-group small {
+  margin-top: 6px;
+  color: red;
+  font-size: 12px;
+}
+
+.submit-btn {
+  width: 100%;
+  margin-top: 26px;
+  padding: 14px;
+  background: dodgerblue;
   border: none;
-  border-radius: 5px;
-
-  background-color: #1976d2;
+  border-radius: 10px;
   color: white;
-
+  font-size: 16px;
+  font-weight: bold;
   cursor: pointer;
+  transition: 0.2s;
 }
 
-.register-box button:hover {
-  background-color: #1565c0;
+.submit-btn:hover {
+  background: royalblue;
+}
+
+.login-text {
+  margin-top: 18px;
+  color: lightslategrey;
+  text-align: center;
+}
+
+.login-text a {
+  color: dodgerblue;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.login-text a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 1000px) {
+  .register-card {
+    max-width: 720px;
+  }
+}
+
+@media (max-width: 700px) {
+  .register-card {
+    padding: 20px;
+  }
+
+  .register-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group.full {
+    grid-column: span 1;
+  }
 }

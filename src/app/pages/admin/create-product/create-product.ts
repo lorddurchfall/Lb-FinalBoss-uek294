@@ -1,9 +1,0 @@
-import { Component } from '@angular/core';
-
-@Component({
-  selector: 'pm-create-product',
-  imports: [],
-  templateUrl: './create-product.html',
-  styleUrl: './create-product.scss',
-})
-export class CreateProduct {}

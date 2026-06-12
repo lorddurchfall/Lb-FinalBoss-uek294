@@ -1,0 +1,40 @@
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  padding: 20px;
+}
+
+.product-card {
+  background: ghostwhite;
+  border-radius: 15px;
+  padding: 20px;
+  height: 75px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-2px);
+}
+
+.category {
+  color: dodgerblue;
+  font-size: 14px;
+}
+
+.product-card h3 {
+  margin-top: 10px;
+  font-size: 24px;
+  color: darkslategrey;
+}
+
+
+@media (max-width: 1000px) {
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

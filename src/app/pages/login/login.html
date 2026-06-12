@@ -1,1 +1,46 @@
-<p>login works!</p>
+<div class="register-page">
+  <div class="register-card">
+    <div class="register-info">
+      <div class="category">Konto</div>
+      <h1>Einloggen</h1>
+      <p>Melde dich mit deinem Konto an.</p>
+    </div>
+
+    @if (NotFound) {
+      <div class="error-box">
+        Benutzername und Passwort stimmen nicht überein.
+      </div>
+    }
+
+    <form [formGroup]="loginForum" (ngSubmit)="submit()">
+      <div class="register-grid">
+        <div class="form-group full">
+          <label>E-Mail</label>
+          <input type="email" placeholder="max@mail.ch" formControlName="email">
+
+          @if (loginForum.get('email')?.touched && loginForum.get('email')?.invalid) {
+            <small>Bitte gib deine E-Mail ein.</small>
+          }
+        </div>
+
+        <div class="form-group full">
+          <label>Passwort</label>
+          <input type="password" placeholder="Passwort" formControlName="password">
+
+          @if (loginForum.get('password')?.touched && loginForum.get('password')?.invalid) {
+            <small>Bitte gib dein Passwort ein.</small>
+          }
+        </div>
+      </div>
+
+      <button class="submit-btn" type="submit">
+        Einloggen
+      </button>
+
+      <div class="login-text">
+        Hast du noch kein Konto?
+        <a routerLink="/auth/register">Registrieren</a>
+      </div>
+    </form>
+  </div>
+</div>

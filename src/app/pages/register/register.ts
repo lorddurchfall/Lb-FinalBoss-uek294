@@ -1,49 +1,81 @@
-import { Component, inject } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { UserControllerService } from '../../openapi-client';
+import { Component } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RegisterDto, UserControllerService } from '../../openapi-client';
+import { RouterLink, Router } from '@angular/router';
 
 @Component({
   selector: 'app-register',
-  standalone: true,
-  imports: [FormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './register.html',
-  styleUrl: './register.scss'
+  styleUrl: './register.scss',
 })
 export class Register {
+  registerForm;
 
-  private userService = inject(UserControllerService);
+  failedIsVisible = true;
+  passwordCheck = true;
 
-  firstName = '';
-  lastName = '';
-  street = '';
-  zip = '';
-  city = '';
-  country = 'CH';
-  phone = '';
-  mobilePhone = '';
-  email = '';
-  password = '';
+  constructor(
+    private fb: FormBuilder,
+    private userControllerService: UserControllerService,
+    private router: Router,
+  ) {
+    this.registerForm = this.fb.group({
+      firstName: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(255)]],
+      lastName: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(255)]],
+      street: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(255)]],
+      zip: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(10)]],
+      city: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(255)]],
+      country: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(2)]],
+      phone: ['', [Validators.minLength(0), Validators.maxLength(15)]],
+      mobilePhone: ['', [Validators.minLength(0), Validators.maxLength(15)]],
+      email: ['', [Validators.required, Validators.email]],
+      password: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(8),
+          Validators.pattern('^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=]).*$'),
+        ],
+      ],
+      passwordconfirm: ['', [Validators.required]],
+    });
+  }
 
-  register() {
-    this.userService.register({
-      firstName: this.firstName,
-      lastName: this.lastName,
-      street: this.street,
-      zip: this.zip,
-      city: this.city,
-      country: this.country,
-      phone: this.phone,
-      mobilePhone: this.mobilePhone,
-      email: this.email,
-      password: this.password
-    }).subscribe({
+  submit() {
+    if (this.registerForm.invalid) {
+      this.registerForm.markAllAsTouched();
+      return;
+    }
+    if (this.registerForm.value.passwordconfirm !== this.registerForm.value.password) {
+      this.passwordCheck = false;
+      return;
+    } else {
+      this.passwordCheck = true;
+    }
+
+    const dto: RegisterDto = {
+      firstName: this.registerForm.value.firstName!,
+      lastName: this.registerForm.value.lastName!,
+      street: this.registerForm.value.street!,
+      zip: this.registerForm.value.zip!,
+      city: this.registerForm.value.city!,
+      country: this.registerForm.value.country!,
+      phone: this.registerForm.value.phone ?? '',
+      mobilePhone: this.registerForm.value.mobilePhone ?? '',
+      email: this.registerForm.value.email!,
+      password: this.registerForm.value.password!,
+    };
+
+    this.userControllerService.registerWithoutAdminRights(dto).subscribe({
       next: () => {
-        alert('Registrierung erfolgreich');
+        this.failedIsVisible = false;
+        this.router.navigate(['/auth/login'])
       },
-      error: (err) => {
-        console.log(err);
-        alert('Registrierung fehlgeschlagen');
-      }
+      error: (error) => {
+        console.error(error);
+        this.failedIsVisible = true;
+      },
     });
   }
 }

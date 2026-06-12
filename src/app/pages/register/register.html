@@ -1,69 +1,131 @@
-<div class="register-box">
+<div class="register-page">
+  <div class="register-card">
+    <div class="register-info">
+      <div class="category">Konto</div>
+      <h1>Registrieren</h1>
+      <p>Erstelle dein Konto und starte direkt los.</p>
+    </div>
 
-  <h2>Registrieren</h2>
 
-  <input
-    type="text"
-    [(ngModel)]="firstName"
-    name="firstName"
-    placeholder="Vorname">
 
-  <input
-    type="text"
-    [(ngModel)]="lastName"
-    name="lastName"
-    placeholder="Nachname">
+    @if (passwordCheck === false) {
+      <div class="error-box">
+        Die Passwörter stimmen nicht überein.
+      </div>
+    }
 
-  <input
-    type="text"
-    [(ngModel)]="street"
-    name="street"
-    placeholder="Strasse">
+    <form [formGroup]="registerForm" (ngSubmit)="submit()">
+      <div class="register-grid">
+        <div class="form-group">
+          <label>Vorname</label>
+          <input type="text" formControlName="firstName" placeholder="Max" />
 
-  <input
-    type="text"
-    [(ngModel)]="zip"
-    name="zip"
-    placeholder="PLZ">
+          @if (registerForm.get('firstName')?.touched && registerForm.get('firstName')?.invalid) {
+            <small>Vorname muss mindestens 2 Zeichen haben.</small>
+          }
+        </div>
 
-  <input
-    type="text"
-    [(ngModel)]="city"
-    name="city"
-    placeholder="Ort">
+        <div class="form-group">
+          <label>Nachname</label>
+          <input type="text" formControlName="lastName" placeholder="Muster" />
 
-  <input
-    type="text"
-    [(ngModel)]="country"
-    name="country"
-    placeholder="country">
+          @if (registerForm.get('lastName')?.touched && registerForm.get('lastName')?.invalid) {
+            <small>Nachname muss mindestens 2 Zeichen haben.</small>
+          }
+        </div>
 
-  <input
-    type="text"
-    [(ngModel)]="phone"
-    name="phone"
-    placeholder="Telefon">
+        <div class="form-group full">
+          <label>Strasse</label>
+          <input type="text" formControlName="street" placeholder="Bahnhofstrasse 12" />
 
-  <input
-    type="text"
-    [(ngModel)]="mobilePhone"
-    name="mobilePhone"
-    placeholder="Mobile">
+          @if (registerForm.get('street')?.touched && registerForm.get('street')?.invalid) {
+            <small>Strasse muss mindestens 2 Zeichen haben.</small>
+          }
+        </div>
 
-  <input
-    type="email"
-    [(ngModel)]="email"
-    name="email"
-    placeholder="Email">
+        <div class="form-group">
+          <label>PLZ</label>
+          <input type="text" formControlName="zip" placeholder="3000" />
 
-  <input
-    type="password"
-    [(ngModel)]="password"
-    name="password"
-    placeholder="Passwort">
+          @if (registerForm.get('zip')?.touched && registerForm.get('zip')?.invalid) {
+            <small>PLZ muss zwischen 4 und 10 Zeichen haben.</small>
+          }
+        </div>
 
-  <button type="button" (click)="register()">
-    Registrieren
-  </button>
+        <div class="form-group">
+          <label>Stadt</label>
+          <input type="text" formControlName="city" placeholder="Bern" />
 
+          @if (registerForm.get('city')?.touched && registerForm.get('city')?.invalid) {
+            <small>Stadt muss mindestens 2 Zeichen haben.</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label>Land</label>
+          <input type="text" formControlName="country" placeholder="CH" maxlength="2" />
+
+          @if (registerForm.get('country')?.touched && registerForm.get('country')?.invalid) {
+            <small>Land muss genau 2 Zeichen haben, z.B. CH.</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label>Telefon</label>
+          <input type="text" formControlName="phone" placeholder="+41 ..." />
+
+          @if (registerForm.get('phone')?.touched && registerForm.get('phone')?.invalid) {
+            <small>Telefon darf maximal 15 Zeichen haben.</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label>Mobile</label>
+          <input type="text" formControlName="mobilePhone" placeholder="+41 ..." />
+
+          @if (registerForm.get('mobilePhone')?.touched && registerForm.get('mobilePhone')?.invalid) {
+            <small>Mobile darf maximal 15 Zeichen haben.</small>
+          }
+        </div>
+
+        <div class="form-group full">
+          <label>E-Mail</label>
+          <input type="email" formControlName="email" placeholder="max@mail.ch" />
+
+          @if (registerForm.get('email')?.touched && registerForm.get('email')?.invalid) {
+            <small>Bitte gib eine gültige E-Mail ein.</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label>Passwort</label>
+          <input type="password" formControlName="password" placeholder="Passwort" />
+
+          @if (registerForm.get('password')?.touched && registerForm.get('password')?.invalid) {
+            <small>
+              Mindestens 8 Zeichen, Grossbuchstabe, Kleinbuchstabe, Zahl und Sonderzeichen.
+            </small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label>Passwort bestätigen</label>
+          <input type="password" formControlName="passwordconfirm" placeholder="Passwort wiederholen" />
+
+          @if (registerForm.get('passwordconfirm')?.touched && registerForm.get('passwordconfirm')?.invalid) {
+            <small>Bitte bestätige dein Passwort.</small>
+          }
+        </div>
+      </div>
+
+      <button class="submit-btn" type="submit">
+        Konto erstellen
+      </button>
+
+      <div class="login-text">
+        Du hast schon ein Konto?
+        <a routerLink="/auth/login">Einloggen</a>
+      </div>
+    </form>
+  </div>
 </div>

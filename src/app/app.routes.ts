@@ -43,11 +43,6 @@ export const routes: Routes = [
       import('./pages/product-details/product-details').then(m => m.ProductDetails)
   },
 
-  {
-    path: 'admin/manage',
-    loadComponent: () =>
-      import('./pages/admin/manage/manage').then(m => m.Manage)
-  },
 
   {
     path: 'admin/manage/users',
@@ -61,45 +56,9 @@ export const routes: Routes = [
       import('./pages/admin/product-manage/product-manage').then(m => m.ProductManage)
   },
 
-  {
-    path: 'admin/manage/products/create',
-    loadComponent: () =>
-      import('./pages/admin/create-product/create-product').then(m => m.CreateProduct)
-  },
-
-  {
-    path: 'admin/manage/products/update',
-    loadComponent: () =>
-      import('./pages/admin/update-product/update-product').then(m => m.UpdateProduct)
-  },
-
-  {
-    path: 'admin/manage/products/remove',
-    loadComponent: () =>
-      import('./pages/admin/remove-product/remove-product').then(m => m.RemoveProduct)
-  },
 
   {
     path: 'admin/manage/category',
     loadComponent: () =>
       import('./pages/admin/category-manage/category-manage').then(m => m.CategoryManage)
-  },
-
-  {
-    path: 'admin/manage/category/create',
-    loadComponent: () =>
-      import('./pages/admin/create-category/create-category').then(m => m.CreateCategory)
-  },
-
-  {
-    path: 'admin/manage/category/update',
-    loadComponent: () =>
-      import('./pages/admin/update-category/update-category').then(m => m.UpdateCategory)
-  },
-
-  {
-    path: 'admin/manage/category/remove',
-    loadComponent: () =>
-      import('./pages/admin/remove-category/remove-category').then(m => m.RemoveCategory)
-  }
-];
+  }]

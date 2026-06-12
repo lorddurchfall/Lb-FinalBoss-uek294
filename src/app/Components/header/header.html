@@ -21,9 +21,28 @@
 
     </div>
 
-    <a routerLink="/users" class="nav-btn">
-      Benutzer
-    </a>
+    @if (authService.loggedIn() && roleService.isAdmin()) {
+      <div class="login-box">
+
+        <button class="nav-btn" (click)="toggleAdmin()">
+          Management
+        </button>
+
+        @if(adminOpen()) {
+          <div class="dropdown">
+            <a routerLink="/admin/manage/products">Product Management</a>
+            <a routerLink="/admin/manage/category">Category Management</a>
+            <a routerLink="/admin/manage/users">User Management</a>
+          </div>
+        }
+
+      </div>
+    }
+    @if (authService.loggedIn()){
+    <button class = "nav-btn"(click) = "logout()">
+      Logout
+      </button>
+      }
 
     <a routerLink="/categories" class="nav-btn">
       Kategorien

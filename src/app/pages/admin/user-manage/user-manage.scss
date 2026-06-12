@@ -1,0 +1,73 @@
+.user-page {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+.user-card {
+  width: 100%;
+  max-width: 900px;
+  background: ghostwhite;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.user-header {
+  margin-bottom: 25px;
+}
+
+.category {
+  color: dodgerblue;
+  font-size: 14px;
+}
+
+.user-header h1 {
+  margin: 10px 0 0;
+  color: darkslategrey;
+  font-size: 32px;
+}
+
+.user-header p {
+  margin: 8px 0 0;
+  color: lightslategrey;
+}
+
+.table-wrapper {
+  overflow: hidden;
+  border-radius: 10px;
+  background: white;
+}
+
+.user-table {
+  width: 100%;
+  background: white;
+}
+
+.user-table th {
+  color: darkslategrey;
+  font-weight: 700;
+}
+
+.user-table td {
+  color: darkslategrey;
+}
+
+.user-table tr.mat-mdc-row:hover {
+  background: whitesmoke;
+}
+
+.delete-button {
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  .user-card {
+    padding: 20px;
+  }
+
+  .user-header h1 {
+    font-size: 26px;
+  }
+}

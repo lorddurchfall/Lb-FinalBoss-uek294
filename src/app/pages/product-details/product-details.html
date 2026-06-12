@@ -1,1 +1,61 @@
-<p>product-details works!</p>
+<div class="detail-page">
+
+  <a routerLink="/products" class="back-button">
+    Zurück zu Produkten
+  </a>
+
+  @if (product()) {
+
+    <div class="detail-card">
+
+      <div class="detail-image">
+        <img [src]="product()!.image"
+             [alt]="product()!.name">
+      </div>
+
+      <div class="detail-info">
+
+        <div class="detail-category">
+          {{ product()!.category?.name ?? 'Keine Kategorie' }}
+        </div>
+
+        <h1>{{ product()!.name }}</h1>
+
+        <div class="detail-price">
+          {{ product()!.price }} CHF
+        </div>
+
+        <div class="detail-sku">
+          SKU: {{ product()!.sku }}
+        </div>
+
+        <div class="detail-stock">
+          Lagerbestand: {{ product()!.stock }}
+        </div>
+
+        <div class="detail-active">
+          Status:
+          @if (product()!.active) {
+            Aktiv
+          } @else {
+            Inaktiv
+          }
+        </div>
+
+        <p class="detail-description">
+          {{ product()!.description }}
+        </p>
+
+      </div>
+
+    </div>
+
+  } @else {
+
+    <div class="not-found">
+      <h2>Produkt wird geladen oder wurde nicht gefunden</h2>
+    </div>
+
+  }
+
+</div>

@@ -1,1 +1,89 @@
-<p>category-details works!</p>
+<div class="detail-page">
+
+  <a routerLink="/categories" class="back-button">
+    Zurück zu Kategorien
+  </a>
+
+  @if (category(); as selectedCategory) {
+
+    <div class="detail-card">
+
+      <div class="detail-info">
+
+        <div class="detail-category">
+          Kategorie
+        </div>
+
+        <h1>{{ selectedCategory.name }}</h1>
+
+        <div class="detail-active">
+          Status:
+          @if (selectedCategory.active) {
+            Aktiv
+          } @else {
+            Inaktiv
+          }
+        </div>
+
+        <div class="detail-count">
+          Produkte: {{ selectedCategory.products.length }}
+        </div>
+
+      </div>
+
+    </div>
+
+    <h2>Produkte in dieser Kategorie</h2>
+
+    @if (selectedCategory.products.length > 0) {
+
+      <div class="products-grid">
+
+        @for (product of selectedCategory.products; track product.id) {
+
+          <div class="product-card" [routerLink]="['/products', product.id]">
+
+            <div class="image-container">
+              <img [src]="product.image"
+                   [alt]="product.name">
+            </div>
+
+            <div class="product-info">
+
+              <div class="category">Produkt</div>
+
+              <h3>{{ product.name }}</h3>
+
+              <div class="price">
+                {{ product.price }} CHF
+              </div>
+
+              <div class="sku">
+                SKU: {{ product.sku }}
+              </div>
+
+            </div>
+
+          </div>
+
+        }
+
+      </div>
+
+    } @else {
+
+      <div class="not-found">
+        <h2>Keine Produkte in dieser Kategorie</h2>
+      </div>
+
+    }
+
+  } @else {
+
+    <div class="not-found">
+      <h2>Kategorie wird geladen oder wurde nicht gefunden</h2>
+    </div>
+
+  }
+
+</div>
