@@ -1,0 +1,128 @@
+.manage-page {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+.manage-card {
+  width: 100%;
+  max-width: 1100px;
+  background: ghostwhite;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.manage-header {
+  margin-bottom: 25px;
+}
+
+.category {
+  color: dodgerblue;
+  font-size: 14px;
+}
+
+.manage-header h1 {
+  margin: 10px 0 0;
+  color: darkslategrey;
+  font-size: 32px;
+}
+
+.manage-header p {
+  margin: 8px 0 0;
+  color: lightslategrey;
+}
+
+.manage-form {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: darkslategrey;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  padding: 10px;
+  border: 1px solid lightgrey;
+  border-radius: 8px;
+  background: white;
+  color: darkslategrey;
+}
+
+.checkbox-row {
+  flex-direction: row;
+  align-items: center;
+}
+
+.checkbox-row input {
+  width: auto;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.table-wrapper {
+  overflow: hidden;
+  border-radius: 10px;
+  background: white;
+}
+
+.manage-table {
+  width: 100%;
+  background: white;
+}
+
+.manage-table th {
+  color: darkslategrey;
+  font-weight: 700;
+}
+
+.manage-table td {
+  color: darkslategrey;
+}
+
+.manage-table tr.mat-mdc-row:hover {
+  background: whitesmoke;
+}
+
+.product-image {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  background: whitesmoke;
+  border-radius: 8px;
+}
+
+@media (max-width: 700px) {
+  .manage-card {
+    padding: 20px;
+  }
+
+  .manage-header h1 {
+    font-size: 26px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}

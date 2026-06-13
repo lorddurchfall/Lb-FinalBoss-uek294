@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RegisterDto, UserControllerService } from '../../openapi-client';
 import { RouterLink, Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-register',
@@ -11,7 +12,6 @@ import { RouterLink, Router } from '@angular/router';
 })
 export class Register {
   registerForm;
-
   failedIsVisible = true;
   passwordCheck = true;
 
@@ -19,6 +19,7 @@ export class Register {
     private fb: FormBuilder,
     private userControllerService: UserControllerService,
     private router: Router,
+    private toastr: ToastrService,
   ) {
     this.registerForm = this.fb.group({
       firstName: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(255)]],
@@ -30,14 +31,7 @@ export class Register {
       phone: ['', [Validators.minLength(0), Validators.maxLength(15)]],
       mobilePhone: ['', [Validators.minLength(0), Validators.maxLength(15)]],
       email: ['', [Validators.required, Validators.email]],
-      password: [
-        '',
-        [
-          Validators.required,
-          Validators.minLength(8),
-          Validators.pattern('^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=]).*$'),
-        ],
-      ],
+      password: ['', [Validators.required, Validators.minLength(8), Validators.pattern('^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=]).*$')]],
       passwordconfirm: ['', [Validators.required]],
     });
   }
@@ -47,8 +41,10 @@ export class Register {
       this.registerForm.markAllAsTouched();
       return;
     }
+
     if (this.registerForm.value.passwordconfirm !== this.registerForm.value.password) {
       this.passwordCheck = false;
+      this.toastr.warning('Die Passwörter stimmen nicht überein', 'Passwort');
       return;
     } else {
       this.passwordCheck = true;
@@ -70,11 +66,13 @@ export class Register {
     this.userControllerService.registerWithoutAdminRights(dto).subscribe({
       next: () => {
         this.failedIsVisible = false;
-        this.router.navigate(['/auth/login'])
+        this.toastr.success('Account wurde erfolgreich erstellt', 'Registrierung');
+        this.router.navigate(['/auth/login']);
       },
       error: (error) => {
         console.error(error);
         this.failedIsVisible = true;
+        this.toastr.error('Registrierung fehlgeschlagen', 'Fehler');
       },
     });
   }

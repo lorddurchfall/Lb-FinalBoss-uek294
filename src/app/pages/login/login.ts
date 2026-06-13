@@ -5,7 +5,7 @@ import { Router, RouterLink } from '@angular/router';
 import { isNotFound } from '@angular/core/primitives/di';
 import { AuthService } from '../../services/authentication/AuthService';
 import { RoleService } from '../../services/authentication/RoleService';
-
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-login',
@@ -24,11 +24,13 @@ export class Login {
     private router: Router,
     private authService: AuthService,
     private roleService: RoleService,
+    private toastr: ToastrService,
   ) {
     this.loginForum = this.fb.group({
       email: ['', [Validators.required]],
       password: ['', [Validators.required]],
     });
+
     this.roleService = roleService;
   }
 
@@ -46,16 +48,18 @@ export class Login {
     this.userControllerService.login(dto).subscribe({
       next: (response) => {
         const token: string | undefined = response.token;
-
         if (token != null) {
           localStorage.setItem('AUTH_TOKEN', token);
           this.authService.loggedIn.set(true);
           this.roleService.checkRole();
+          this.toastr.success('Du wurdest erfolgreich angemeldet', 'Login');
           this.router.navigate(['/products']);
         }
       },
+
       error: (error) => {
         this.NotFound = true;
+        this.toastr.error('E-Mail oder Passwort ist falsch', 'Login fehlgeschlagen');
       },
     });
   }
