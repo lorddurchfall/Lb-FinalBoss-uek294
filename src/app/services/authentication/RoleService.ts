@@ -15,7 +15,7 @@ export class RoleService {
     if (token == null) {
       return false;
     }
-    const [payload] = token.split('.');
+    const [header, payload, signature] = token.split('.');
     const data = JSON.parse(atob(payload));
     if (data.roles?.includes("admin")) {
       this.isAdmin.set(true)

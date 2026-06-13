@@ -1,5 +1,6 @@
 <section class="user-page">
   <div class="user-card">
+
     <div class="user-header">
       <div>
         <span class="category">Management</span>
@@ -22,6 +23,16 @@
           <th mat-header-cell *matHeaderCellDef>Aktionen</th>
           <td mat-cell *matCellDef="let user">
 
+            <button
+              mat-icon-button
+              color="primary"
+              (click)="promoteUser(user)"
+              [disabled]="promotingId() === user.id">
+
+              <mat-icon>upgrade</mat-icon>
+
+            </button>
+
           </td>
         </ng-container>
 
@@ -30,5 +41,6 @@
 
       </table>
     </div>
+
   </div>
 </section>

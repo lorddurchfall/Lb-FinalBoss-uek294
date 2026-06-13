@@ -18,6 +18,7 @@ import { MatIconModule } from '@angular/material/icon';
 export class UserManage {
 
   users = signal<UserShowDto[]>([]);
+  promotingId = signal<number | null>(null);
 
   displayedColumns: string[] = ['name', 'actions'];
 
@@ -31,6 +32,29 @@ export class UserManage {
     this.userService.getAllUsers().subscribe({
       next: (data) => {
         this.users.set(data);
+      },
+      error: (error) => {
+        console.error('Fehler beim Laden der User:', error);
+      }
+    });
+  }
+
+  promoteUser(user: UserShowDto) {
+    if (!user.id) {
+      return;
+    }
+
+    this.promotingId.set(user.id);
+
+    this.userService.promoteUser(user.id).subscribe({
+      next: () => {
+        console.log('User wurde promoted');
+        this.loadUsers();
+        this.promotingId.set(null);
+      },
+      error: (error) => {
+        console.error('Fehler beim Promoten:', error);
+        this.promotingId.set(null);
       }
     });
   }

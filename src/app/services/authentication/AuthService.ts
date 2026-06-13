@@ -2,7 +2,6 @@ import { inject, Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { RoleService } from './RoleService';
 
-
 @Injectable({
   providedIn: 'root',
 })
@@ -21,6 +20,7 @@ export class AuthService {
   logout() {
     localStorage.removeItem('AUTH_TOKEN');
     this.loggedIn.set(false);
+    this.router.navigate(['/products']);
     this.roleService.isAdmin.set(false)
   }
 }
